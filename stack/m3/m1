@@ -1,0 +1,29 @@
+struct nodetype{
+    int info;
+    struct nodetype *left;
+    struct nodetype *right;
+};
+typedef struct nodetype *NODEPTR;
+main()
+{
+    NODEPTR ptree;
+    NODEPTR P,q;
+    scanf("%d",&number);
+    ptree =marketplace(number);
+    while (scanf("%d",&number)!=EOF){
+        p=q=ptree;
+        while(number !=p->info && q!=NULL){
+            P=q;
+            if(number < p->info)
+            q=p->left;
+            else
+            q=p-> right;
+        }
+        if(number==p->info)
+        printf("%d is duplication\n",number);
+        else if ( number < p->info)
+        setleft(p,number);
+        else
+        setright(p,number);
+    }
+}
